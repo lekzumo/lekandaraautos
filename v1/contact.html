@@ -3,52 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - Lekzumo Autos</title>
+    <title>Contact - Lekzumo Autos</title>
     <meta name="description" content="Contact Lekzumo Autos for inquiries regarding our luxury car inventory.">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .contact-card {
+            background: var(--surface-dark);
+            border: 1px solid var(--border-color);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+        .contact-card:hover::before { opacity: 1; }
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            border-color: var(--gold);
+        }
+        .contact-icon {
+            width: 60px; height: 60px;
+            margin: 0 auto 1.5rem;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+        }
+        .contact-icon svg {
+            width: 28px; height: 28px;
+            fill: var(--gold);
+        }
+        .contact-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .contact-card a {
+            color: var(--gold);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition-fast);
+        }
+        .contact-card a:hover {
+            border-bottom-color: var(--gold);
+        }
+    </style>
 </head>
 <body>
-    <header>
+    <header id="navbar">
         <div class="logo">LEKZUMO <span>AUTOS</span></div>
         <nav>
             <ul>
                 <li><a href="index.html">Showroom</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
                 <li><a href="privacy.html">Privacy</a></li>
+                <li><a href="game.html">Game</a></li>
             </ul>
         </nav>
     </header>
 
-    <div class="page-header">
-        <h1>Contact <span>Us</span></h1>
+    <div class="page-hero">
+        <h1>Get in Touch</h1>
     </div>
 
-    <section class="section">
-        <div class="contact-container">
-            <form action="#" method="POST">
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+    <section class="section" style="padding-top: 4rem;">
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                <h3>Email</h3>
+                <p><a href="mailto:darams1788@gmail.com">darams1788@gmail.com</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                 </div>
-                <div class="form-group">
-                    <label for="interest">Interested Model</label>
-                    <input type="text" id="interest" name="interest" class="form-control" placeholder="e.g. Rolls-Royce Ghost">
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" class="form-control" required placeholder="How can we help you?"></textarea>
-                </div>
-                <button type="submit" class="btn" style="width: 100%">Send Inquiry</button>
-            </form>
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/lekzumo" target="_blank" rel="noopener noreferrer">github.com/lekzumo</a></p>
+            </div>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 Lekzumo Autos. All rights reserved.</p>
+        <div class="footer-logo">LEKZUMO <span>AUTOS</span></div>
+        <p class="footer-copy">&copy; 2026 Lekzumo Autos. Elevating Your Journey.</p>
     </footer>
 
     <a href="https://github.com/lekzumo" target="_blank" rel="noopener noreferrer" class="floating-github" title="Follow on GitHub">
@@ -56,5 +117,16 @@
             <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
         </svg>
     </a>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
 </body>
 </html>
