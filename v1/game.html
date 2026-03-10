@@ -217,21 +217,27 @@
         container.appendChild(renderer.domElement);
 
         // --- Lighting ---
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
         scene.add(ambientLight);
 
-        const moonLight = new THREE.DirectionalLight(0xfff0ee, 0.6);
-        moonLight.position.set(50, 100, 50);
-        moonLight.castShadow = true;
-        moonLight.shadow.mapSize.width = 1024;
-        moonLight.shadow.mapSize.height = 1024;
-        moonLight.shadow.camera.near = 10;
-        moonLight.shadow.camera.far = 150;
-        moonLight.shadow.camera.left = -50;
-        moonLight.shadow.camera.right = 50;
-        moonLight.shadow.camera.top = 50;
-        moonLight.shadow.camera.bottom = -50;
-        scene.add(moonLight);
+        // Sunlight
+        const sunLight = new THREE.DirectionalLight(0xfffaee, 1.2);
+        sunLight.position.set(100, 200, -50);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 10;
+        sunLight.shadow.camera.far = 400;
+        sunLight.shadow.camera.left = -100;
+        sunLight.shadow.camera.right = 100;
+        sunLight.shadow.camera.top = 100;
+        sunLight.shadow.camera.bottom = -100;
+        scene.add(sunLight);
+
+        // Subtle fill light for better visibility
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 0.4);
+        hemiLight.position.set(0, 200, 0);
+        scene.add(hemiLight);
 
         // --- Premium Materials ---
         const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xc5a059, metalness: 0.8, roughness: 0.2 });
@@ -339,7 +345,8 @@
         }
 
         // --- Entities ---
-        const player = createCar(true, 0x000000);
+        // Player is now bright pink
+        const player = createCar(true, 0xff1493); 
         scene.add(player);
         
         let targetX = 0;
@@ -426,9 +433,18 @@
             gameoverScreen.classList.add('hidden');
         }
 
-        function gameOver() {
+        function gameOver(impactObs) {
             running = false;
             createCrashSparks(player.position.x, 2, player.position.z);
+            
+            // Physics effect for crash
+            player.userData.velocity = new THREE.Vector3((Math.random() - 0.5) * 2, 1, speed * 1.5);
+            player.userData.angularVelocity = new THREE.Vector3(Math.random() * 0.2, (Math.random() - 0.5) * 0.5, Math.random() * 0.2);
+            
+            if (impactObs) {
+                impactObs.userData.velocity = new THREE.Vector3((Math.random() - 0.5) * 2, 0.5, speed * 2);
+                impactObs.userData.angularVelocity = new THREE.Vector3(Math.random() * 0.2, (Math.random() - 0.5) * 0.5, Math.random() * 0.2);
+            }
             if (score > hiScore) {
                 hiScore = score;
                 localStorage.setItem('lekzumo_hiscore_3d', hiScore);
@@ -499,7 +515,7 @@
                     obs.userData.aabb.setFromCenterAndSize(obs.position, new THREE.Vector3(3.5, 2, 8));
 
                     if (playerBox.intersectsBox(obs.userData.aabb)) {
-                        gameOver();
+                        gameOver(obs);
                     }
 
                     if (obs.position.z > 50) {
@@ -510,6 +526,44 @@
 
                 // Exhaust
                 emitExhaust();
+            } else {
+                // Not running (Game Over Physics)
+                // Apply gravity and momentum to player
+                if (player.position.y > 0) {
+                    player.userData.velocity.y -= 0.1; // gravity
+                    player.position.add(player.userData.velocity);
+                    player.rotation.x += player.userData.angularVelocity.x;
+                    player.rotation.y += player.userData.angularVelocity.y;
+                    player.rotation.z += player.userData.angularVelocity.z;
+                    
+                    // Bounce off ground
+                    if (player.position.y < 0) {
+                        player.position.y = 0;
+                        player.userData.velocity.y *= -0.5; // dampen bounce
+                        player.userData.velocity.x *= 0.8; // friction
+                        player.userData.velocity.z *= 0.8;
+                    }
+                }
+
+                // Apply physics to obstacles
+                obstacles.forEach(obs => {
+                    if (obs.userData.velocity) {
+                        obs.userData.velocity.y -= 0.1;
+                        obs.position.add(obs.userData.velocity);
+                        obs.rotation.x += obs.userData.angularVelocity.x;
+                        obs.rotation.y += obs.userData.angularVelocity.y;
+                        obs.rotation.z += obs.userData.angularVelocity.z;
+                        if (obs.position.y < 0) {
+                            obs.position.y = 0;
+                            obs.userData.velocity.y *= -0.5;
+                            obs.userData.velocity.x *= 0.8;
+                            obs.userData.velocity.z *= 0.8;
+                        }
+                    } else {
+                        // Keep non-impacted obstacles moving forward initially
+                        obs.position.z += speed;
+                    }
+                });
             }
 
             // Always update particles (even during crash for the spark animation)
